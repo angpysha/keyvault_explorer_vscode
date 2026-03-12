@@ -3,7 +3,7 @@
   "displayName": "Key Vault Secrets Viewer",
   "description": "Browse Azure Key Vault secrets and their versions from VS Code.",
   "version": "0.0.1",
-  "publisher": "andrii-petrovskyi",
+  "publisher": "AndriiPetrovskyi",
   "license": "MIT",
   "author": {
     "name": "Andrii Petrovskyi",
