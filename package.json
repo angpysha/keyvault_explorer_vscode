@@ -1,0 +1,108 @@
+{
+  "name": "key-vault-secrets-viewer",
+  "displayName": "Key Vault Secrets Viewer",
+  "description": "Browse Azure Key Vault secrets and their versions from VS Code.",
+  "version": "0.0.1",
+  "publisher": "andrii-petrovskyi",
+  "author": {
+    "name": "Andrii Petrovskyi",
+    "email": "andrii@petrovskyi.net"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Azure",
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:keyVaultSecretsViewer",
+    "onCommand:keyVaultSecretsViewer.refresh",
+    "onCommand:keyVaultSecretsViewer.selectTenant",
+    "onCommand:keyVaultSecretsViewer.copySecretValue",
+    "onCommand:keyVaultSecretsViewer.openSecretValue",
+    "onCommand:keyVaultSecretsViewer.openSecretMetadata"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "keyVaultSecretsViewer.refresh",
+        "title": "Key Vault: Refresh Secrets Tree"
+      },
+      {
+        "command": "keyVaultSecretsViewer.selectTenant",
+        "title": "Key Vault: Select Tenant (Directory)"
+      },
+      {
+        "command": "keyVaultSecretsViewer.copySecretValue",
+        "title": "Key Vault: Copy Secret Value"
+      },
+      {
+        "command": "keyVaultSecretsViewer.openSecretValue",
+        "title": "Key Vault: Open Secret Value in Editor"
+      },
+      {
+        "command": "keyVaultSecretsViewer.openSecretMetadata",
+        "title": "Key Vault: Open Secret Metadata"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "keyVaultSecretsViewer",
+          "name": "Key Vault Secrets"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "keyVaultSecretsViewer.refresh",
+          "when": "view == keyVaultSecretsViewer",
+          "group": "navigation"
+        },
+        {
+          "command": "keyVaultSecretsViewer.selectTenant",
+          "when": "view == keyVaultSecretsViewer",
+          "group": "navigation@1"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "keyVaultSecretsViewer.openSecretValue",
+          "when": "view == keyVaultSecretsViewer && viewItem == secretVersion",
+          "group": "inline@1"
+        },
+        {
+          "command": "keyVaultSecretsViewer.copySecretValue",
+          "when": "view == keyVaultSecretsViewer && viewItem == secretVersion",
+          "group": "inline@2"
+        },
+        {
+          "command": "keyVaultSecretsViewer.openSecretMetadata",
+          "when": "view == keyVaultSecretsViewer && viewItem == secretVersion",
+          "group": "inline@3"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "tsc -p ./ --noEmit",
+    "test": "npm run compile && mocha \"out/test/**/*.test.js\""
+  },
+  "dependencies": {
+    "@azure/core-auth": "^1.10.1",
+    "@azure/keyvault-secrets": "^4.10.0"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.16.5",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.7.1",
+    "mocha": "^10.7.3",
+    "typescript": "^5.6.2"
+  }
+}
