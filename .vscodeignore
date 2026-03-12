@@ -1,0 +1,22 @@
+# Source and tests are not required in packaged extension.
+src/**
+out/test/**
+
+# Development/editor files.
+.vscode/**
+.github/**
+.git/**
+.gitignore
+
+# Build and tool configuration not required at runtime.
+tsconfig.json
+yarn.lock
+package-lock.json
+
+# Dependencies not required in production package.
+node_modules/**/test/**
+node_modules/**/*.map
+node_modules/typescript/**
+node_modules/@types/**
+node_modules/mocha/**
+node_modules/@vscode/**
